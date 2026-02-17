@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jana's Birthday | 22 Years of Light</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&family=Amiri:wght@700&family=Courier+Prime&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #a155ff; --gold: #ffd700; --dark-space: #050508;
+            --glass: rgba(255, 255, 255, 0.07);
+        }
+
+        body, html {
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-space); color: white;
+            overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        /* رمضان كريم - تصميم ملكي */
+        #ramadan-badge {
+            position: fixed; top: 25px; right: 25px; font-family: 'Amiri', serif;
+            font-size: 2.2rem; color: var(--gold); z-index: 9999;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6); animation: glow 3s infinite;
+        }
+        @keyframes glow { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; text-shadow: 0 0 30px var(--gold); } }
+
+        /* خلفية الفضاء العميقة */
+        #starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at center, #1b2735 0%, #050508 100%); }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d) infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        /* أثر الماوس السحري */
+        .cursor-aura { position: fixed; pointer-events: none; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); mix-blend-mode: screen; z-index: 10000; filter: blur(10px); transition: 0.1s; box-shadow: 0 0 20px var(--primary); }
+        .trail { position: fixed; pointer-events: none; font-size: 15px; z-index: 9999; animation: fade-up 1s forwards; }
+        @keyframes fade-up { to { opacity: 0; transform: translateY(-80px) scale(0.5); } }
+
+        /* المراحل */
+        .stage { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box; transition: 1s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hidden { display: none !important; opacity: 0; transform: scale(0.95); }
+
+        /* المحادثة (الترتيب المنطقي من الصور) */
+        .chat-stream { width: 100%; max-width: 480px; display: flex; flex-direction: column; }
+        .bubble { padding: 15px 20px; border-radius: 25px; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.5; opacity: 0; transform: translateX(20px); transition: 0.6s; box-shadow: 0 8px 25px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05); }
+        .jana { background: linear-gradient(135deg, var(--primary), #7a2ffb); color: white; align-self: flex-start; border-bottom-left-radius: 4px; transform: translateX(-20px); }
+        .me { background: rgba(240, 240, 240, 0.95); color: #111; align-self: flex-end; border-bottom-right-radius: 4px; margin-left: auto; }
+        .visible { opacity: 1; transform: translateX(0); }
+
+        /* شاشة الهاكر (Terminal) */
+        #terminal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: #0f0; font-family: 'Courier Prime', monospace; padding: 40px; box-sizing: border-box; z-index: 8000; display: none; font-size: 1.1rem; }
+
+        /* الكويز الطبي */
+        .quiz-panel { background: var(--glass); backdrop-filter: blur(20px); padding: 40px; border-radius: 35px; border: 1px solid rgba(255,255,255,0.15); max-width: 600px; width: 100%; text-align: center; }
+        .opt-btn { display: block; width: 100%; padding: 16px; margin: 12px 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 15px; cursor: pointer; transition: 0.3s; font-family: 'Poppins'; }
+        .opt-btn:hover { background: var(--primary); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(161, 85, 255, 0.4); }
+
+        /* تقرير المختبر */
+        .med-report { background: white; color: #111; padding: 35px; border-radius: 5px; width: 100%; max-width: 500px; font-family: 'Courier Prime', monospace; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; }
+        .med-report::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: repeating-linear-gradient(90deg, #ff4757, #ff4757 10px, #2f3542 10px, #2f3542 20px); }
+
+        /* الرسالة النهائية الفاخرة */
+        .glass-letter {
+            max-width: 800px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px);
+            padding: 60px; border-radius: 40px; border: 1px solid rgba(161, 85, 255, 0.2);
+            line-height: 2.3; text-align: justify; font-size: 1.2rem; position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+        .letter-header { font-size: 3rem; text-align: center; margin-bottom: 30px; display: block; }
+
+        /* التحكم والوضع المظلم */
+        .nav-controls { position: fixed; bottom: 30px; left: 30px; display: flex; gap: 20px; z-index: 9000; }
+        .icon-btn { width: 55px; height: 55px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; transition: 0.3s; }
+        .icon-btn:hover { background: var(--primary); border-color: var(--primary); transform: rotate(15deg); }
+
+        #toast { position: fixed; top: 15%; left: 50%; transform: translateX(-50%); background: #ff4757; color: white; padding: 12px 35px; border-radius: 50px; font-weight: bold; display: none; z-index: 10000; box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4); }
+    </style>
+</head>
+<body>
+
+<div id="ramadan-badge">رمضان كريم 🌙</div>
+<div id="starfield"></div>
+<div class="cursor-aura" id="aura"></div>
+<div id="terminal-overlay"></div>
+<div id="toast"></div>
+
+<section id="sec-1" class="stage">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color:var(--gold); font-size: 2rem; text-shadow: 0 0 15px var(--gold);">حيث بدأ كل شيء.. 9 آب 2020</h1>
+        <div id="main-timer" style="font-size: 1.2rem; opacity: 0.7; letter-spacing: 1px;"></div>
+    </div>
+    <div class="chat-stream" id="chat-box"></div>
+    <button class="icon-btn hidden" id="to-quiz" style="width: auto; padding: 0 30px; border-radius: 30px; margin-top: 40px; font-family: 'Tajawal'; font-weight: bold;">دخول اختبار الدكتورة جنى 🔬</button>
+</section>
+
+<section id="sec-2" class="stage hidden">
+    <div class="quiz-panel">
+        <h3 id="q-txt" style="direction: ltr; margin-bottom: 30px; font-size: 1.3rem;"></h3>
+        <div id="q-opts"></div>
+        <div style="margin-top: 25px; font-weight: bold; color: var(--gold);">
+            Question <span id="q-curr">1</span> / 10
+        </div>
+    </div>
+</section>
+
+<section id="sec-3" class="stage hidden">
+    <div class="med-report">
+        <div style="text-align: center; border-bottom: 2px solid #111; margin-bottom: 20px; padding-bottom: 10px;">
+            <h2 style="margin:0;">LOVE ANALYSIS REPORT</h2>
+            <small>Patient: Jana | Lab Tech: Aziz</small>
+        </div>
+        <div style="margin: 20px 0;">
+            <p><strong>Test:</strong> Heart Compatibility <span style="float:left;">RESULT: 100% (+)</span></p>
+            <p><strong>Test:</strong> Loyalty Index <span style="float:left;">RESULT: INFINITE</span></p>
+            <p><strong>Test:</strong> Soul Connection <span style="float:left;">RESULT: STABLE</span></p>
+        </div>
+        <div style="border-top: 1px solid #ccc; padding-top: 10px; font-size: 0.8rem;">
+            * Clinical Remarks: Patient requires a lifetime of happiness and surprises.
+        </div>
+    </div>
+    <button class="icon-btn" id="to-treasure" style="width: auto; padding: 0 30px; border-radius: 30px; margin-top: 40px; background: var(--gold); color: black;">فتح صندوق المفاجآت 🎁</button>
+</section>
+
+<section id="sec-4" class="stage hidden">
+    <div id="treasure-box" style="font-size: 160px; cursor: pointer; filter: drop-shadow(0 0 30px var(--gold)); transition: 0.3s;">🎁</div>
+    <h2 id="treasure-hint" style="color:var(--gold); margin-top: 30px;">اضغطي لتحرير الكنز الحقيقي..</h2>
+</section>
+
+<section id="sec-5" class="stage hidden">
+    <div class="glass-letter">
+        <span class="letter-header">🤍</span>
+        <p>حبيبتي جنى 🤍</p>
+        <p>مش قادر اتخيل انو صار عمرك ٢٢… كبرتي و كبر حبي معك، وكل سنة بتمر بحس اني بحبك أكتر من اللي قبلها، مع اني كنت مفكر انو ما في أكتر من هيك حب. ❤️</p>
+        <p>تعرفنا على بعض واحنا صغار كتير، أيام بسيطة وقلوبنا أبسط، واليوم ما شاء الله صرنا كبار وواعين وقرّبنا نخلص مسيرتنا الجامعيه، وكأنو الحلم اللي كنا نحكي عنه صار حقيقة قدام عيونّا. 🤍</p>
+        <p>بضل اتذكر النضافه الي تعرفنا على بعض فيها، وبراءة قلبك، وكيف كنتي دايماً بدك تهديني للطريق الصح وتخليني شخص أحسن. كنتي تشوفيني أحسن من حالي، وتدفعيني أكون قد الصورة الحلوة اللي بعينك. وهاي النضافه هيه سبب حبي الك… لأنو حبك عمره ما كان بس مشاعر، كان دعم واحتواء وأمان. ❤️</p>
+        <p>انتي الي مخلييتني احب الحياه، وانتي الاشي الي بصحى من النوم كل يوم عشانو. حتى بأصعب أيامي، لما الدنيا تزعلني، فكرة وجودك لحالها بتخليني أرجع أتنفس. لانو وجودك بحياتي مش تفصيل… وجودك هو الأساس. 🤍</p>
+        <p>انتي الحدا الي مصبرني على الحياه ومخلي إلها طعم ومعنى. لما أضحك بحب أضحك معك، ولما أزعل أول حدا بدي أروحلُه هو انتي. كل لحظة حلوة بتمر عليّ، أول فكرة بتيجي ببالي: “يا ريت جنى كانت معي هلأ”. ❤️</p>
+        <p>ما بتتخيلي قديش حبك كبير بقلبي… حبك مش بس كلمة، هو إحساس ثابت، هو قرار كل يوم اني أختارك، هو وعد بيني وبين حالي اني أكون إلك السند زي ما كنتي إلي. وكل يوم بحبك أكتر من اللي قبلها، وبدون ما يوقف، وبدون ما يقل، بالعكس… بكبر وبيكبر وبيصير أعمق. 🤍</p>
+        <p>وبدي اضل جنبك بكل مرحلة، بكل نجاح، بكل حلم، بكل تعب. بدي اشوف ضحكتك دايماً، واكون سبب فيها. ❤️</p>
+        <p>كل عام وانتي بخير يا أجمل اشي صار بحياتي 🤍</p>
+        <p>ويا رب يضل اسمك مكتوب جنب اسمي بكل خطوة جايه.</p>
+    </div>
+</section>
+
+<div class="nav-controls">
+    <button class="icon-btn" id="dark-trigger" title="إطفاء الأنوار">🌙</button>
+    <button class="icon-btn" id="light-trigger" title="تشغيل الأنوار">☀️</button>
+</div>
+
+<script>
+    // 1. نظام الفضاء والنجوم
+    const sf = document.getElementById('starfield');
+    for(let i=0; i<200; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%';
+        const sz = Math.random()*3+'px'; s.style.width = sz; s.style.height = sz;
+        s.style.setProperty('--d', (Math.random()*4+2)+'s');
+        sf.appendChild(s);
+    }
+
+    // 2. تتبع الماوس واللمس
+    const aura = document.getElementById('aura');
+    document.addEventListener('mousemove', e => {
+        aura.style.left = e.clientX-10+'px'; aura.style.top = e.clientY-10+'px';
+        if(Math.random() > 0.8) {
+            const t = document.createElement('div');
+            t.className = 'trail'; t.innerHTML = Math.random() > 0.5 ? '✨' : '💜';
+            t.style.left = e.clientX+'px'; t.style.top = e.clientY+'px';
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 1000);
+        }
+    });
+
+    // 3. المحادثة (الترتيب المنطقي من الصور)
+    const msgs = [
+        { t: "شفت تعليقك وحبيت أفيدك ❤️", s: "jana" },
+        { t: "والله بتعملي معروف", s: "me" },
+        { t: "جرب صلي وادعي مثل يلي مكتوب بس يكون جد طالع من قلبك😅 يعني انويي جد ما يكون اشي ببالك انو طيب واذا صليت وبعدين؟.. إن الله يهدي من يشاء💛", s: "jana" },
+        { t: "انا معك.. بس حتى شعور الهدايه مش موجود عندي يعني بتكاسل اتوضا واصلي", s: "me" },
+        { t: "والله واناااا كتيرر بحس هيكك وبحلم بقبور كمان.. بس مش عشان الصلاه عشان الحجاب وهيكا", s: "jana" },
+        { t: "بسيطة ✨💖", s: "me" }
+    ];
+
+    let mIdx = 0;
+    function playChat() {
+        if(mIdx < msgs.length) {
+            const box = document.getElementById('chat-box');
+            const d = document.createElement('div');
+            d.className = `bubble ${msgs[mIdx].s}`; d.innerText = msgs[mIdx].t;
+            box.appendChild(d);
+            setTimeout(() => d.classList.add('visible'), 100);
+            mIdx++; setTimeout(playChat, 2800);
+        } else { document.getElementById('to-quiz').classList.remove('hidden'); }
+    }
+    window.onload = () => setTimeout(playChat, 1000);
+
+    // 4. نظام الكويز (10 أسئلة طبية)
+    const medicalQuiz = [
+        { q: "Which anticoagulant is commonly used for CBC (Purple top)?", o: ["EDTA", "Heparin", "Sodium Citrate"], a: 0 },
+        { q: "What is the primary marker for Cardiac Infarction damage?", o: ["Amylase", "Troponin I", "Creatinine"], a: 1 },
+        { q: "A patient with HbA1c of 9.0% indicates:", o: ["Controlled Glucose", "Poorly Controlled Diabetes", "Normal Level"], a: 1 },
+        { q: "Which blood type is known as the 'Universal Recipient'?", o: ["O Negative", "AB Positive", "A Positive"], a: 1 },
+        { q: "Bilirubin is a clinical indicator for the function of:", o: ["Kidneys", "Liver", "Lungs"], a: 1 },
+        { q: "Which cell is the most abundant type of WBC?", o: ["Neutrophil", "Lymphocyte", "Monocyte"], a: 0 },
+        { q: "What is the normal life span of a human RBC?", o: ["30 Days", "90 Days", "120 Days"], a: 2 },
+        { q: "In pregnancy testing, we detect the level of:", o: ["hCG", "LH", "FSH"], a: 0 },
+        { q: "Which electrolyte is primarily extracellular?", o: ["Potassium", "Sodium", "Magnesium"], a: 1 },
+        { q: "CRP (C-Reactive Protein) is used to detect:", o: ["Inflammation", "Anemia", "Bone Density"], a: 0 }
+    ];
+
+    let qIdx = 0;
+    document.getElementById('to-quiz').onclick = () => {
+        document.getElementById('sec-1').classList.add('hidden');
+        document.getElementById('sec-2').classList.remove('hidden');
+        loadQ();
+    };
+
+    function loadQ() {
+        const data = medicalQuiz[qIdx];
+        document.getElementById('q-txt').innerText = data.q;
+        document.getElementById('q-curr').innerText = qIdx + 1;
+        const container = document.getElementById('q-opts');
+        container.innerHTML = '';
+        data.o.forEach((opt, i) => {
+            const b = document.createElement('button'); b.className = 'opt-btn'; b.innerText = opt;
+            b.onclick = () => {
+                if(i === data.a) { qIdx++; if(qIdx < medicalQuiz.length) loadQ(); else showReport(); }
+                else { 
+                    const t = document.getElementById('toast'); t.innerText = "صحصحي يا جنجون! ركزي يا دكتورة 😉";
+                    t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500);
+                }
+            };
+            container.appendChild(b);
+        });
+    }
+
+    function showReport() {
+        document.getElementById('sec-2').classList.add('hidden');
+        document.getElementById('sec-3').classList.remove('hidden');
+    }
+
+    // 5. تسلسل الهاكر والكنز
+    document.getElementById('to-treasure').onclick = () => {
+        const term = document.getElementById('terminal-overlay');
+        term.style.display = 'block';
+        const log = [
+            "> [SECURITY] Initializing Al-Balqa Cybersecurity Breach...",
+            "> [AUTH] User 'Abdulaziz Abu Ali' Detected.",
+            "> [PROCESS] Bypassing Medical Lab Firewall...",
+            "> [ACCESS] Jana's Happiness Vault Opened.",
+            "> [CMD] Deploying Birthday Surprise.sh..."
+        ];
+        let l = 0;
+        const itv = setInterval(() => {
+            const p = document.createElement('p'); p.innerText = log[l];
+            term.appendChild(p); l++;
+            if(l >= log.length) {
+                clearInterval(itv);
+                setTimeout(() => {
+                    term.style.display = 'none';
+                    document.getElementById('sec-3').classList.add('hidden');
+                    document.getElementById('sec-4').classList.remove('hidden');
+                }, 1500);
+            }
+        }, 600);
+    };
+
+    document.getElementById('treasure-box').onclick = () => {
+        document.getElementById('treasure-box').innerHTML = '💎';
+        document.getElementById('treasure-hint').innerText = "أنتِ أغلى كنز في كوني 🤍";
+        // انفجار عملات
+        for(let i=0; i<120; i++) {
+            setTimeout(() => {
+                const c = document.createElement('div');
+                c.className = 'trail'; c.innerHTML = '💰';
+                c.style.left = Math.random()*100+'vw'; c.style.top = Math.random()*100+'vh';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 1000);
+            }, i * 15);
+        }
+        setTimeout(() => {
+            document.getElementById('sec-4').classList.add('hidden');
+            document.getElementById('sec-5').classList.remove('hidden');
+        }, 2500);
+    };
+
+    // 6. التحكم بالإضاءة والعداد
+    document.getElementById('dark-trigger').onclick = () => {
+        document.body.style.background = 'black';
+        document.getElementById('starfield').style.opacity = '0';
+        const dMsg = document.createElement('div');
+        dMsg.id = 'dark-msg-overlay';
+        dMsg.style = "position:fixed; top:0; left:0; width:100%; height:100%; background:black; display:flex; align-items:center; justify-content:center; z-index:99999; text-align:center; padding:30px; font-size:1.6rem;";
+        dMsg.innerHTML = '"حتى في الظلام، أنتِ النور الوحيد في حياتي.. كل عام وأنتِ بخير يا جنى"';
+        document.body.appendChild(dMsg);
+    };
+
+    document.getElementById('light-trigger').onclick = () => {
+        const m = document.getElementById('dark-msg-overlay'); if(m) m.remove();
+        document.body.style.background = 'var(--dark-space)';
+        document.getElementById('starfield').style.opacity = '1';
+    };
+
+    const start = new Date("2020-08-09T00:00:00");
+    setInterval(() => {
+        const diff = new Date() - start;
+        const d = Math.floor(diff / (1000*60*60*24));
+        document.getElementById('main-timer').innerText = `منذ ${d} يوماً وقلبي يختارك كل يوم..`;
+    }, 1000);
+</script>
+</body>
+</html>
